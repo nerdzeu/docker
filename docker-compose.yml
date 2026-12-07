@@ -34,6 +34,10 @@ services:
         # This is needed because fastcgi passes the
         # FULL path of the PHP script.
         - ./php/websites:/srv/http
+        # Log PHP errors to `docker logs`, never display them in pages.
+        # Also baked into the image by php/Dockerfile; mounted so it
+        # applies without rebuilding the image.
+        - ./php/conf.d/zz-nerdz.ini:/usr/local/etc/php/conf.d/zz-nerdz.ini:ro
       networks:
         - net
       logging:
