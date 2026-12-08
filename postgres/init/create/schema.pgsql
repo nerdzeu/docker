@@ -3059,7 +3059,7 @@ CREATE TABLE public.profiles (
     jabber character varying(350) DEFAULT ''::character varying NOT NULL,
     telegram character varying(350) DEFAULT ''::character varying NOT NULL,
     userscript character varying(128) DEFAULT ''::character varying NOT NULL,
-    template smallint DEFAULT 0 NOT NULL,
+    template smallint DEFAULT 1 NOT NULL,
     dateformat character varying(25) DEFAULT 'd/m/Y'::character varying NOT NULL,
     facebook character varying(350) DEFAULT ''::character varying NOT NULL,
     twitter character varying(350) DEFAULT ''::character varying NOT NULL,
