@@ -1404,6 +1404,10 @@ ELSIF what = 'user_post' THEN
 
     SELECT pid INTO tmp FROM posts WHERE hpid = NEW.hpid;
     vals[6] := tmp;
+
+    keys[7] := 'message';
+    SELECT message INTO tmp FROM posts WHERE hpid = NEW.hpid;
+    vals[7] := tmp;
 ELSIF what = 'project_comment' THEN
     keys[5] := 'message';
     SELECT message INTO tmp FROM groups_comments
@@ -1428,6 +1432,10 @@ ELSIF what = 'project_post' THEN
     keys[2] := 'pid';
     SELECT pid INTO tmp FROM groups_posts WHERE hpid = NEW.hpid;
     vals[2] := tmp;
+
+    keys[3] := 'message';
+    SELECT message INTO tmp FROM groups_posts WHERE hpid = NEW.hpid;
+    vals[3] := tmp;
 ELSIF what = 'follower' THEN
     -- nothing to do, keys[0...4] are enough
     NULL;
@@ -1444,6 +1452,15 @@ ELSIF what = 'user_mention' THEN
 
     SELECT pid INTO tmp FROM posts WHERE hpid = NEW.u_hpid;
     vals[6] := tmp;
+
+    -- the mention is in the post or in a comment: the newest message of its author there
+    keys[7] := 'message';
+    SELECT m.message INTO tmp FROM (
+        SELECT message, "time" FROM posts WHERE hpid = NEW.u_hpid AND "from" = NEW."from"
+        UNION ALL
+        SELECT message, "time" FROM comments WHERE hpid = NEW.u_hpid AND "from" = NEW."from"
+    ) m ORDER BY m."time" DESC LIMIT 1;
+    vals[7] := tmp;
 ELSIF what = 'project_mention' THEN
     keys[5] := 'project';
     keys[6] := 'pid';
@@ -1453,6 +1470,14 @@ ELSIF what = 'project_mention' THEN
 
     SELECT pid INTO tmp FROM groups_posts WHERE hpid = NEW.g_hpid;
     vals[6] := tmp;
+
+    keys[7] := 'message';
+    SELECT m.message INTO tmp FROM (
+        SELECT message, "time" FROM groups_posts WHERE hpid = NEW.g_hpid AND "from" = NEW."from"
+        UNION ALL
+        SELECT message, "time" FROM groups_comments WHERE hpid = NEW.g_hpid AND "from" = NEW."from"
+    ) m ORDER BY m."time" DESC LIMIT 1;
+    vals[7] := tmp;
 ELSE
     RETURN NULL;
 END IF;
