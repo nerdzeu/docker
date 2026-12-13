@@ -21,7 +21,7 @@ services:
            max-file: "10"
 
     php:
-      image: nerdzeu/docker-php:1.2.1
+      image: nerdzeu/docker-php:1.3.0
       restart: unless-stopped
       expose:
         - "9000"
