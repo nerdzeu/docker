@@ -57,6 +57,8 @@ services:
       volumes:
         - ./php/websites:/srv/http
         - ./nginx/conf.d:/etc/nginx/conf.d
+        # the F-Droid repository of the app (fdroid.nerdz.eu), uploaded by its release workflow
+        - ./fdroid:/srv/fdroid:ro
         - ./certbot/conf:/etc/letsencrypt
         - ./certbot/www:/var/www/certbot
       entrypoint: "/bin/sh -c 'while :; do sleep 6h & wait $${!}; nginx -s reload -g \"daemon off; load_module /etc/nginx/modules/ngx_http_perl_module.so;\"; done & nginx -g \"daemon off; load_module /etc/nginx/modules/ngx_http_perl_module.so;\"'"

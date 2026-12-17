@@ -4,3 +4,4 @@ redis/data
 venv/
 certbot/
 systemd/nerdz.service
+fdroid/
