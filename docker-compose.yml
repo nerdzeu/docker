@@ -81,12 +81,14 @@ services:
      #     - net
 
     camo:
-      image: nerdzeu/docker-camo:1.0.0
+      image: nerdzeu/docker-camo:2.0.0
       restart: unless-stopped
       expose:
         - "8081"
       environment:
-        - CAMO_KEY=WHYYOUSTUPIDCUNTSUCKER
+        # CAMO_KEY lives in .env (not in git: see .env.example), and the same key is
+        # CAMO_KEY in the site's config.json, which signs the URLs
+        - GOCAMO_HMAC=${CAMO_KEY:?set CAMO_KEY in .env, see .env.example}
       networks:
         - net
 

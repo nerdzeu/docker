@@ -6,6 +6,9 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
+# docker-compose.yml needs the variables of .env (not in git): a placeholder for each
+export CAMO_KEY=${CAMO_KEY:-ci}
+
 step() { printf '\n\033[1;32m==> %s\033[0m\n' "$*"; }
 
 step "docker-compose.yml: docker compose config"
