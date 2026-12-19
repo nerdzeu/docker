@@ -3,13 +3,15 @@ networks:
 
 services:
     postgres:
-      image: postgres:13.2
+      image: postgres:18.7-trixie
       restart: unless-stopped
       expose:
         - "5432"
       volumes:
         - ./postgres/init:/docker-entrypoint-initdb.d/
-        - ./postgres/data:/var/lib/postgresql/data
+        # postgres 18+ images: the data is in pgdata/<major>/docker, so the next major
+        # can be upgraded next to it. postgres/data is the postgres 13 data, kept for a rollback.
+        - ./postgres/pgdata:/var/lib/postgresql
       environment:
         - POSTGRES_PASSWORD=passwd
       networks:
@@ -113,7 +115,7 @@ services:
            max-file: "10"
 
     apidoc:
-      image: quay.io/goswagger/swagger:latest
+      image: quay.io/goswagger/swagger:0.37.0
       restart: unless-stopped
       expose:
         - "40455"

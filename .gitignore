@@ -1,4 +1,7 @@
 postgres/data
+postgres/pgdata
+# a dump to restore into a new data directory (README, "Upgrading postgres"): user data
+postgres/init/upgrade.pgsql
 postgres/init/migrate/v1_dump.pgsql
 redis/data
 venv/

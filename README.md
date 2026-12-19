@@ -33,6 +33,27 @@ The autosetup script does everything for you.
 - It generates the camo key, `CAMO_KEY` in `.env` (not in git, see `.env.example`), and puts the same key in the site's `config.json`.
 - It creates a nerdz.service file you can use to enable nerdz at boot.
 
+## Upgrading postgres
+
+A new major version of postgres can't read the data directory of the old one. The upgrade is a
+dump of the old database restored into a new, empty data directory: when `postgres/init/upgrade.pgsql`
+exists, `init_postgres.sh` creates the `nerdz` role and database and restores that dump into them,
+instead of the schema. Restoring also rebuilds every index with the collation of the new image.
+
+1. Test it first on a copy of production: dump it (`pg_dump -U postgres nerdz`), restore it with
+   the new image as below, then run the API tests (nerdz-api `ci/testdb.sh`, `ci/test.sh`) and the
+   site against it.
+2. Stop the writers, `docker compose stop api php`, and dump the database:
+   `docker compose exec -T postgres pg_dump -U postgres nerdz > postgres/init/upgrade.pgsql`
+   (git ignores it: it holds user data). Keep a copy of the dump elsewhere.
+3. `docker compose stop postgres`, change its image (and, if the image wants it, the mount: postgres
+   18 images mount `/var/lib/postgresql`), and `docker compose up -d postgres`. The log says
+   `PostgreSQL init process complete` once the restore is done; compare the row counts with the old
+   database.
+4. Move `upgrade.pgsql` out of `postgres/init`, then `docker compose up -d`.
+
+The old data directory is left as it was: to roll back, put back the old image and mount.
+
 ## Database migration
 
 If you're a nerdz owner (so in short this paragraph is for me), then first you have to dump the old database using:
