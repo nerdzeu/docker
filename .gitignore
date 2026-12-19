@@ -5,3 +5,6 @@ venv/
 certbot/
 systemd/nerdz.service
 fdroid/
+.env
+# the app's own repository (nerdzeu/nerdz-app), cloned here to develop it against this stack
+nerdz-app/
