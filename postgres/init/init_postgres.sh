@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 
-schema=$(dirname $BASH_SOURCE[0])/create/schema.pgsql
-v1dump=$(dirname $BASH_SOURCE[0])/migrate/v1_dump.pgsql
-upgrade=$(dirname $BASH_SOURCE[0])/upgrade.pgsql
+dir=$(dirname "${BASH_SOURCE[0]}")
+schema=$dir/create/schema.pgsql
+v1dump=$dir/migrate/v1_dump.pgsql
+upgrade=$dir/upgrade.pgsql
 
 if [ ! -f "$schema" ] && [ ! -f "$v1dump" ] && [ ! -f "$upgrade" ]; then
     echo "Missing create/schema.pgsql and migrate/v1_dump.pgsql"
     echo "At least once is required."
-    exit -1
+    exit 1
 fi
 
 # create nerdz user and db
@@ -21,7 +22,7 @@ EOSQL
 
 
 if [ -f "$upgrade" ]; then
-    psql -v --username "$POSTGRES_USER" --dbname "nerdz" < "$upgrade"
+    psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "nerdz" < "$upgrade"
     exit 0
 fi
 # If we have the v1_dump, we restore it and apply the migration script to convert it
@@ -31,9 +32,9 @@ if [ -f "$v1dump" ]; then
     psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "nerdz" < "$v1dump"
 
     # Convert to v2
-    db_patch=$(dirname $BASH_SOURCE[0])/migrate/patch.pgsql
+    db_patch=$dir/migrate/patch.pgsql
     psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "nerdz" < "$db_patch"
-elif [ -f "$v1dump" ]; then
+elif [ -f "$schema" ]; then
     # Initialize the db, use superuser because we need to create extensions
     psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "nerdz" < "$schema"
 fi
