@@ -134,8 +134,12 @@ sed -i -e 's#"NERDZPath".*#"NERDZPath"  : "/srv/http/nerdz.eu/",#g' api/runtime/
 echo "[+] Configuring php..."
 cp php/websites/nerdz.eu/config.json.sample php/websites/nerdz.eu/config.json
 sed -i -e "s/example.com/$DOMAIN/g" php/websites/nerdz.eu/config.json
-camo_key=$(parse_yaml docker-compose.yml |grep "CAMO_KEY" | cut -d'=' -f3)
-camo_key=$(echo ${camo_key//\"})
+# the camo key: CAMO_KEY in .env (docker compose reads it), generated on the first setup
+if ! grep -qs '^CAMO_KEY=.' .env; then
+    echo "CAMO_KEY=$(openssl rand -hex 32)" >> .env
+    chmod 600 .env
+fi
+camo_key=$(sed -n 's/^CAMO_KEY=//p' .env | tail -n1)
 sed -i -e "s/THAT-CAMO-KEY/$camo_key/g" php/websites/nerdz.eu/config.json
 sed -i -e "s/127.0.0.1/postgres/g" php/websites/nerdz.eu/config.json
 

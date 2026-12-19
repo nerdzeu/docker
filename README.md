@@ -30,6 +30,7 @@ The autosetup script does everything for you.
 
 - It exposes a nginx docker container on the 80 (and when https is enabled, also on the 443) of your host.
 - It configures any other services (camo, nerdzcrush, php website, api).
+- It generates the camo key, `CAMO_KEY` in `.env` (not in git, see `.env.example`), and puts the same key in the site's `config.json`.
 - It creates a nerdz.service file you can use to enable nerdz at boot.
 
 ## Database migration
