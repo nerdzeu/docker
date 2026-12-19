@@ -1,0 +1,29 @@
+name: Scan
+
+# Every week, trivy scans the images docker-compose.yml runs (what production runs):
+# new vulnerabilities appear in images that do not change. The run fails on a
+# CRITICAL vulnerability with a fix; its summary lists every HIGH and CRITICAL one.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: Images of docker-compose.yml
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scan (trivy)
+        run: |
+          # docker-compose.yml needs the variables of .env (not in git): a placeholder
+          export CAMO_KEY=ci
+          mapfile -t images < <(docker compose config --images | sort -u)
+          for image in "${images[@]}"; do docker pull -q "$image"; done
+          ci/scan.sh "${images[@]}"
