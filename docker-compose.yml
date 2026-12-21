@@ -96,7 +96,7 @@ services:
         - net
 
     api:
-      image: nerdzeu/nerdz-api:1.7.0
+      image: nerdzeu/nerdz-api:1.7.1
       restart: unless-stopped
       expose:
         - "8080"
@@ -117,7 +117,7 @@ services:
 
     # the media host: uploads at api.nerdz.eu/v1/media, files in R2 served by i.nerdz.eu
     media:
-      image: nerdzeu/nerdz-media:1.0.0
+      image: nerdzeu/nerdz-media:1.0.1
       restart: unless-stopped
       expose:
         - "8080"
