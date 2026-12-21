@@ -130,6 +130,15 @@ sed -i -e "s/nerdz.eu/$DOMAIN/g" api/runtime/config.json
 sed -i -e "s/127.0.0.1/postgres/g" api/runtime/config.json
 sed -i -e 's#"NERDZPath".*#"NERDZPath"  : "/srv/http/nerdz.eu/",#g' api/runtime/config.json
 
+echo "[+] Configuring media..."
+
+# the R2 and Cloudflare credentials are filled in by hand (media/README.md, Configuration)
+mkdir -p media/runtime
+if [ ! -f media/runtime/config.json ]; then
+    cp media/confSample.json media/runtime/config.json
+    sed -i -e "s/i.nerdz.eu/i.$DOMAIN/g" media/runtime/config.json
+fi
+
 
 echo "[+] Configuring php..."
 cp php/websites/nerdz.eu/config.json.sample php/websites/nerdz.eu/config.json

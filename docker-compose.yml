@@ -45,7 +45,7 @@ services:
            max-file: "10"
 
     nginx:
-      image: nerdzeu/docker-nginx:1.1.1
+      image: nerdzeu/docker-nginx:1.2.1
       restart: unless-stopped
       ports:
         - "7418:80"
@@ -53,6 +53,7 @@ services:
         # - certbot
         - php
         - api
+        - media
         - camo
         - apidoc
 
@@ -106,6 +107,25 @@ services:
         - ./php/websites/nerdz.eu:/srv/http/nerdz.eu/
       environment:
         - CONF_FILE=/go/runtime/config.json
+      networks:
+        - net
+      logging:
+        driver: "json-file"
+        options:
+           max-size: "500k"
+           max-file: "10"
+
+    # the media host: uploads at api.nerdz.eu/v1/media, files in R2 served by i.nerdz.eu
+    media:
+      image: nerdzeu/nerdz-media:1.0.0
+      restart: unless-stopped
+      expose:
+        - "8080"
+      depends_on:
+        - postgres
+      volumes:
+        # config.json: see media/confSample.json (the R2 and Cloudflare credentials)
+        - ./media/runtime:/conf:ro
       networks:
         - net
       logging:

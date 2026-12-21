@@ -10,3 +10,6 @@
 [submodule "camo"]
 	path = camo
 	url = https://github.com/nerdzeu/docker-camo
+[submodule "media"]
+	path = media
+	url = https://github.com/nerdzeu/nerdz-media
