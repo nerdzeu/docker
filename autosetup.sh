@@ -113,16 +113,6 @@ for sub in www mobile static; do
     ln -s nerdz.eu php/websites/"$sub"."$DOMAIN"
 done
 
-echo "[+] Configuring nerdzcrush..."
-cp nerdzcrush/mediacrush/MediaCrush/config.ini.sample nerdzcrush/mediacrush/MediaCrush/config.ini
-
-if (( ! $ENABLE_SSL )); then
-    sed -i -e "s/https/http/g" nerdzcrush/mediacrush/MediaCrush/config.ini
-fi
-
-sed -i -e "s/mediacru.sh/media.$DOMAIN/g" nerdzcrush/mediacrush/MediaCrush/config.ini
-sed -i -e "s/redis-ip =.*$/redis-ip = redis/g" nerdzcrush/mediacrush/MediaCrush/config.ini
-
 echo "[+] Configuring API..."
 
 cp api/confSample.json api/runtime/config.json
