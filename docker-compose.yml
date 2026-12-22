@@ -119,6 +119,8 @@ services:
     media:
       image: nerdzeu/nerdz-media:1.0.1
       restart: unless-stopped
+      # a video encode (ffmpeg, VideoThreads 2) must leave the rest of the 4 cores to the site
+      cpus: "2"
       expose:
         - "8080"
       depends_on:
