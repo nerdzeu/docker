@@ -96,7 +96,7 @@ services:
         - net
 
     api:
-      image: nerdzeu/nerdz-api:1.9.0
+      image: nerdzeu/nerdz-api:1.10.0
       restart: unless-stopped
       expose:
         - "8080"
