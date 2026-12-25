@@ -96,7 +96,7 @@ services:
         - net
 
     api:
-      image: nerdzeu/nerdz-api:1.12.1
+      image: nerdzeu/nerdz-api:1.13.0
       restart: unless-stopped
       expose:
         - "8080"
@@ -117,7 +117,7 @@ services:
 
     # the media host: uploads at api.nerdz.eu/v1/media, files in R2 served by i.nerdz.eu
     media:
-      image: nerdzeu/nerdz-media:1.2.2
+      image: nerdzeu/nerdz-media:1.2.3
       restart: unless-stopped
       # a video encode (ffmpeg, VideoThreads 2) must leave the rest of the 4 cores to the site
       cpus: "2"
