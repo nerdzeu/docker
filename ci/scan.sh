@@ -5,7 +5,7 @@
 #
 # Fails when an image has a CRITICAL vulnerability with a fix available (a rebuild
 # or an upgrade removes it). The HIGH and CRITICAL ones, fixable or not, are listed:
-# in the job summary on GitHub Actions. .trivyignore, if present, lists accepted ones.
+# in the job summary on GitHub Actions. .trivyignore.yaml lists the accepted ones.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
@@ -15,7 +15,7 @@ cache=${TRIVY_CACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/trivy}
 mkdir -p "$cache"
 summary=${GITHUB_STEP_SUMMARY:-/dev/stdout}
 ignore=()
-[[ -f .trivyignore ]] && ignore=(-v "$PWD/.trivyignore:/.trivyignore:ro" --env TRIVY_IGNOREFILE=/.trivyignore)
+[[ -f .trivyignore.yaml ]] && ignore=(-v "$PWD/.trivyignore.yaml:/.trivyignore.yaml:ro" --env TRIVY_IGNOREFILE=/.trivyignore.yaml)
 
 failed=0
 for image in "$@"; do

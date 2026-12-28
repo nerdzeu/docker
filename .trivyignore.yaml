@@ -1,0 +1,11 @@
+# The vulnerabilities ci/scan.sh accepts, each only in the file it was checked in:
+# anywhere else the same one still fails the scan.
+vulnerabilities:
+  - id: CVE-2025-68121
+    paths:
+      - usr/local/bin/gosu
+    statement: >-
+      crypto/tls, in the Go standard library gosu is built with. gosu (in the official
+      postgres image, to drop root at startup) does not contain crypto/tls and makes no
+      connections: govulncheck -mode=binary finds nothing. To remove when the postgres
+      image ships a gosu built with a newer Go.
